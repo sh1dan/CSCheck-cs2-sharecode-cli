@@ -1,0 +1,30 @@
+# Source files
+src/
+tsconfig.json
+
+# Development files
+.git/
+.gitignore
+.vscode/
+*.log
+.DS_Store
+
+# Test files
+test-example.md
+example.js
+install.sh
+
+# Build artifacts (dist/ is included via "files" field)
+# Note: .d.ts and .map files are included for TypeScript support
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Node modules (already excluded by default)
+node_modules/
+
+# Temporary files
+*.tmp
+*.temp

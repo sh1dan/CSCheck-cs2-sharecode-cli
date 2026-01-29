@@ -1,17 +1,28 @@
 {
-  "name": "CSCheck-cs2-sharecode-cli",
+  "name": "cscheck-cs2-sharecode-cli",
   "version": "0.1.0",
   "description": "Standalone CLI tool to get CS demo download links from share codes (CSCheck fork)",
   "main": "dist/index.js",
   "type": "module",
+  "exports": {
+    ".": "./dist/index.js",
+    "./lib": "./dist/lib/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "dev": "node --loader ts-node/esm src/index.ts",
     "start": "node dist/index.js",
-    "build:win": "tsc -p tsconfig.json && node -e \"const fs = require('fs'); const path = require('path'); const srcDir = path.join('node_modules','@akiver','boiler-writter','dist','bin','win32-x64'); fs.copyFileSync(path.join(srcDir,'boiler-writter.exe'), path.join('dist','boiler-writter.exe')); fs.copyFileSync(path.join(srcDir,'steam_api64.dll'), path.join('dist','steam_api64.dll')); fs.copyFileSync(path.join(srcDir,'steam_appid.txt'), path.join('dist','steam_appid.txt'));\""
+    "build:win": "tsc -p tsconfig.json && node -e \"const fs = require('fs'); const path = require('path'); const srcDir = path.join('node_modules','@akiver','boiler-writter','dist','bin','win32-x64'); fs.copyFileSync(path.join(srcDir,'boiler-writter.exe'), path.join('dist','boiler-writter.exe')); fs.copyFileSync(path.join(srcDir,'steam_api64.dll'), path.join('dist','steam_api64.dll')); fs.copyFileSync(path.join(srcDir,'steam_appid.txt'), path.join('dist','steam_appid.txt'));\"",
+    "prepublishOnly": "npm run build"
   },
   "bin": {
-    "cs-sharecode": "./dist/index.js"
+    "cs-sharecode": "dist/index.js"
   },
   "keywords": [
     "counter-strike",
