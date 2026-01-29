@@ -34,6 +34,14 @@
   ],
   "author": "",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sh1dan/CSCheck-cs2-sharecode-cli.git"
+  },
+  "homepage": "https://github.com/sh1dan/CSCheck-cs2-sharecode-cli#readme",
+  "bugs": {
+    "url": "https://github.com/sh1dan/CSCheck-cs2-sharecode-cli/issues"
+  },
   "dependencies": {
     "@akiver/boiler-writter": "^1.6.0",
     "commander": "^12.0.0",

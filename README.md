@@ -1,6 +1,9 @@
-## CSCheck CS2 ShareCode CLI
+# CSCheck CS2 ShareCode CLI
 
 CSCheck's standalone CLI tool to get Counter-Strike 2 demo download links from share codes. This tool is extracted from the [CS Demo Manager](https://github.com/akiver/cs-demo-manager) project and adapted for the CSCheck ecosystem.
+
+📦 **NPM Package**: [cscheck-cs2-sharecode-cli](https://www.npmjs.com/package/cscheck-cs2-sharecode-cli)  
+🔗 **GitHub Repository**: [sh1dan/CSCheck-cs2-sharecode-cli](https://github.com/sh1dan/CSCheck-cs2-sharecode-cli)
 
 ## Features
 
@@ -18,44 +21,69 @@ CSCheck's standalone CLI tool to get Counter-Strike 2 demo download links from s
 
 ## Installation
 
+### Install from NPM (Recommended)
+
+**Global installation (CLI):**
 ```bash
-npm install
+npm install -g cscheck-cs2-sharecode-cli
 ```
 
+Then use it anywhere:
 ```bash
+cs-sharecode info CSGO-xxxxx-xxxxx-xxxxx-xxxxx-xxxxx
+```
+
+**Local installation (Library):**
+```bash
+npm install cscheck-cs2-sharecode-cli
+```
+
+Then import in your code:
+```ts
+import { getDownloadLinkFromShareCode } from "cscheck-cs2-sharecode-cli/lib";
+```
+
+### Build from Source
+
+If you want to build from source:
+
+```bash
+npm install
 npm run build
+# Or for Windows (includes boiler-writter.exe):
+npm run build:win
 ```
 
 ## Usage
 
-### Basic usage (full match information)
+### CLI Usage
 
+If installed globally via npm:
 ```bash
-node .\dist\index.js CSGO-tqboe-XUxQS-rieDD-ynNY2-KWtrD
+cs-sharecode info CSGO-xxxxx-xxxxx-xxxxx-xxxxx-xxxxx
+cs-sharecode demo-url CSGO-xxxxx-xxxxx-xxxxx-xxxxx-xxxxx
+cs-sharecode info CSGO-xxxxx-xxxxx-xxxxx-xxxxx-xxxxx --json
+cs-sharecode info CSGO-xxxxx-xxxxx-xxxxx-xxxxx-xxxxx --verbose
 ```
 
-### Get only demo URL (silent output)
-
+Or use with npx (without installing):
 ```bash
-node .\dist\index.js demo-url CSGO-xxxxx-xxxxx-xxxxx-xxxxx-xxxxx
+npx cscheck-cs2-sharecode-cli info CSGO-xxxxx-xxxxx-xxxxx-xxxxx-xxxxx
 ```
 
-### Get full match information with explicit command
-
+If built from source:
 ```bash
-node .\dist\index.js info CSGO-xxxxx-xxxxx-xxxxx-xxxxx-xxxxx
+node dist/index.js info CSGO-xxxxx-xxxxx-xxxxx-xxxxx-xxxxx
+node dist/index.js demo-url CSGO-xxxxx-xxxxx-xxxxx-xxxxx-xxxxx
 ```
 
-### JSON output
+### Library Usage
 
-```bash
-node .\dist\index.js info CSGO-xxxxx-xxxxx-xxxxx-xxxxx-xxxxx --json
-```
+```ts
+import { getDownloadLinkFromShareCode, type DownloadResult } from "cscheck-cs2-sharecode-cli/lib";
 
-### Verbose logging
-
-```bash
-node .\dist\index.js info CSGO-xxxxx-xxxxx-xxxxx-xxxxx-xxxxx --verbose
+const result: DownloadResult = await getDownloadLinkFromShareCode("CSGO-xxxxx-xxxxx-xxxxx-xxxxx-xxxxx");
+console.log(result.demoUrl);
 ```
 
 ## Example Output
